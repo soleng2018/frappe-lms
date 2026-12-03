@@ -14,6 +14,7 @@ from nile_tools.content import (
     Option,
     Question,
     Quiz,
+    QuizBlock,
     TextBlock,
     VideoBlock,
     lesson_quiz_key,
@@ -456,10 +457,16 @@ def test_no_cover_in_git_clears_the_cover_in_the_lms() -> None:
     ]
 
 
-def test_the_youtube_field_is_set_only_when_the_video_comes_first() -> None:
-    first = Lesson("l", "L", (VideoBlock("abc"), TextBlock("t.md", "hi")))
-    after_text = Lesson("l", "L", (TextBlock("t.md", "hi"), VideoBlock("abc")))
-    assert plan._lesson_fields(first, None)["youtube"] == "abc"
-    fields = plan._lesson_fields(after_text, None)
-    assert fields["youtube"] == ""  # the body macro places the video, so it shows once
-    assert fields["body"].index("hi") < fields["body"].index("YouTubeVideo")
+def test_the_video_and_quiz_fields_stay_empty_when_the_lesson_has_text() -> None:
+    plain = Lesson("l", "L", (VideoBlock("abc"), QuizBlock("q")))
+    with_text = Lesson("l", "L", (TextBlock("t.md", "hi"), VideoBlock("abc"), QuizBlock("q")))
+    assert plan._lesson_fields(plain, "Q1")["youtube"] == "abc"
+    assert plan._lesson_fields(plain, "Q1")["quiz_id"] == "Q1"
+    fields = plan._lesson_fields(with_text, "Q1")
+    assert fields["youtube"] == ""  # the body macros place the video and the quiz: each shows once
+    assert fields["quiz_id"] == ""
+    assert (
+        fields["body"].index("hi")
+        < fields["body"].index("YouTubeVideo")
+        < fields["body"].index("Quiz")
+    )
