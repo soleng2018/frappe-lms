@@ -1,0 +1,3 @@
+### About this video
+
+This video demonstration illustrates how dedicated physical radio sensors continuously track network performance metrics such as availability and coverage around the clock. The platform automatically surfaces detailed event records and environmental context, like air quality data, the moment a performance threshold is breached to eliminate the need for manual troubleshooting. By capturing minute-by-minute historical data regarding connectivity issues and exact locations, the system empowers IT teams to instantly diagnose problems before users even submit a help desk ticket.

@@ -13,34 +13,41 @@ chapters:
         title: "What Is Nile? Network as a Service Explained"
         blocks:
           - video: tPOifgesdlI
+          - text: guides/what-is-nile.md
           - quiz: nf-q-what-is-nile
       - key: nf-l-operating-model
         title: "Nile Operating Model Explained: Launch, Operate, Adapt"
         blocks:
           - video: xl2ZvVzkBZA
+          - text: guides/operating-model.md
           - quiz: nf-q-operating-model
       - key: nf-l-alert-management
         title: "Nile Alert Management Guide: Streamlining Day 2 Ops and Integrations"
         blocks:
           - video: uhxO2AmuyQ0
+          - text: guides/alert-management.md
           - quiz: nf-q-alert-management
       - key: nf-l-portal-dashboard
         title: "Nile Portal Dashboard Overview: Fast-Track Root Cause Analysis"
         blocks:
           - video: vLJwtqDy-yI
+          - text: guides/portal-dashboard.md
           - quiz: nf-q-portal-dashboard
       - key: nf-l-sla-commitments
         title: "Inside Nile SLA Commitments: Availability, Coverage & Capacity"
         blocks:
           - video: trAXA33qt9A
+          - text: guides/sla-commitments.md
           - quiz: nf-q-sla-commitments
       - key: nf-l-device-troubleshooting
         title: "Mastering End-User Device Troubleshooting in Nile Portal"
         blocks:
           - video: j_zgpVPL5HE
+          - text: guides/device-troubleshooting.md
           - quiz: nf-q-device-troubleshooting
       - key: nf-l-application-outages
         title: "Stop Blaming the Network! How Nile Pinpoints Application Outages in Seconds"
         blocks:
           - video: xVVCfGSuEDg
+          - text: guides/application-outages.md
           - quiz: nf-q-app-outages
