@@ -1,0 +1,40 @@
+key: nf-q-device-troubleshooting
+title: "End-User Device Troubleshooting Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-device-troubleshooting-1
+    text: "When inspecting client connection issues in the Devices tile, what four categories does Nile use to classify onboarding failures?"
+    options:
+      - {text: "Hardware, Software, Cabling, and ISP."}
+      - {text: "DHCP, DNS, RADIUS, and User Errors.", correct: true}
+      - {text: "Firewall, Routing, Switching, and Physical."}
+      - {text: "Wi-Fi 5, Wi-Fi 6, Bluetooth, and Cellular."}
+  - key: nf-q-device-troubleshooting-2
+    text: "What is the primary difference between seeing a service issue in the Infrastructure tile versus the Devices tile?"
+    options:
+      - {text: "The Infrastructure tile shows wired devices, while the Devices tile shows wireless laptops."}
+      - {text: "The Infrastructure tile monitors synthetic service health, while the Devices tile shows actual client impact.", correct: true}
+      - {text: "The Infrastructure tile displays third-party firewalls, while the Devices tile displays Nile APs."}
+      - {text: "The Infrastructure tile requires an administrator license, while the Devices tile is free."}
+  - key: nf-q-device-troubleshooting-3
+    text: "When a Level 1 admin attempts to locate a user by typing a partial name (such as \"Sally\") into the Devices search bar, why do no results appear?"
+    options:
+      - {text: "The portal only supports searching by 48-bit hex MAC addresses."}
+      - {text: "The user's device is currently connected to cellular data instead of Wi-Fi."}
+      - {text: "User PII is encrypted end-to-end, requiring a complete username (e.g., sally@nilenetworks.com).", correct: true}
+      - {text: "The global search index is refreshed only once every 24 hours."}
+  - key: nf-q-device-troubleshooting-4
+    text: "Which of the following device search parameters support partial string searches in the Nile Portal?"
+    options:
+      - {text: "Username, User Password, and User Email."}
+      - {text: "MAC address, SSID, and IP address.", correct: true}
+      - {text: "Employee ID, Department Name, and Office Number."}
+      - {text: "SAML Token, Kerberos Ticket, and RADIUS Shared Secret."}
+  - key: nf-q-device-troubleshooting-5
+    text: "What type of client problem falls under the \"User Errors\" category in the Devices tile?"
+    options:
+      - {text: "A DHCP scope running completely out of assignable IP addresses."}
+      - {text: "An upstream ISP fiber cut impacting default gateway reachability."}
+      - {text: "A user mistyping a pre-shared key (PSK) or password on their device.", correct: true}
+      - {text: "An expired SSL certificate on an enterprise RADIUS server."}

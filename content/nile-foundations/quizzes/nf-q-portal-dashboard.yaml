@@ -1,0 +1,40 @@
+key: nf-q-portal-dashboard
+title: "Nile Portal Dashboard Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-portal-dashboard-1
+    text: "What is the recommended troubleshooting sequence for a Level 1 admin when an end user reports that \"the network is down\"?"
+    options:
+      - {text: "Check end-user device operating systems first, followed by application status, and then ISP contracts."}
+      - {text: "Check the Nile tile first to see if there is any issue with availability, coverage, or capacity, then check Context infrastructure, then Devices and Applications.", correct: true}
+      - {text: "Reboot the nearest access point, restart local DHCP servers, and re-image the user's laptop."}
+      - {text: "Open a support ticket with the ISP before inspecting the Nile Portal dashboard."}
+  - key: nf-q-portal-dashboard-2
+    text: "In the Nile Portal dashboard, what distinguishes the \"Core\" Nile tile from the \"Context\" Infrastructure tile?"
+    options:
+      - {text: "Core displays client battery life, while Context displays physical switch temperatures."}
+      - {text: "Core tracks third-party SaaS reachability, while Context tracks internal Nile firmware versions."}
+      - {text: "Core measures the Nile connectivity service, while Context measures supporting services like DNS, DHCP, RADIUS, and internet.", correct: true}
+      - {text: "Core represents on-premise cabling, while Context represents the Nile mobile application."}
+  - key: nf-q-portal-dashboard-3
+    text: "How does the interactive map on the Nile Portal landing page visually reflect an issue when an administrator clicks on an infrastructure card (such as a red RADIUS button)?"
+    options:
+      - {text: "It removes all unaffected buildings from the map view completely."}
+      - {text: "All buildings remain present on the map, but only the buildings experiencing RADIUS issues turn red while the rest remain green.", correct: true}
+      - {text: "All buildings across the entire map turn red regardless of where the issue is occurring."}
+      - {text: "It greys out the map and prompts the administrator to enter an IP address."}
+  - key: nf-q-portal-dashboard-4
+    text: "What minimum signal threshold defines the site-wide Coverage SLA commitment on the Nile dashboard?"
+    options:
+      - {text: "-85 dBm or better."}
+      - {text: "-50 dBm or better."}
+      - {text: "-67 dBm or better.", correct: true}
+      - {text: "-75 dBm or better."}
+  - key: nf-q-portal-dashboard-5
+    text: "What diagnostic advantage does the Devices tile provide when a shared infrastructure service like RADIUS or DHCP experiences an outage?"
+    options:
+      - {text: "It automatically assigns static IP addresses to all disconnected devices."}
+      - {text: "It immediately displays the exact blast radius by showing how many devices are actively failing.", correct: true}
+      - {text: "It disables Wi-Fi across the building so users switch over to cellular backup."}
+      - {text: "It suppresses all user tickets until 25 or more clients have failed."}

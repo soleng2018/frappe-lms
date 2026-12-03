@@ -1,0 +1,40 @@
+key: nf-q-alert-management
+title: "Nile Alert Management Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-alert-management-1
+    text: "In Nile's Day 2 operational framework, what is the key distinction between an \"event\" and an \"alert\"?"
+    options:
+      - {text: "Events are sent via postal mail, while alerts appear as text messages."}
+      - {text: "An event describes an observed condition, while an alert represents a sustained condition requiring action or ticketing.", correct: true}
+      - {text: "Events represent hardware failures, while alerts represent software license renewals."}
+      - {text: "Events apply to wired ports, while alerts apply exclusively to wireless clients."}
+  - key: nf-q-alert-management-2
+    text: "Which of the following lists the six operational alert categories used by Nile?"
+    options:
+      - {text: "LAN, WAN, MAN, Cloud, Edge, and Wireless."}
+      - {text: "Low, Medium, High, Urgent, Critical, and Emergency."}
+      - {text: "Nile Infrastructure, Nile Service, Customer Infrastructure, Applications, Security, and Client Devices.", correct: true}
+      - {text: "Power, Cooling, Cabling, Firmware, Hardware, and User."}
+  - key: nf-q-alert-management-3
+    text: "If an alert is raised under the \"Customer Infrastructure\" category (such as customer-hosted DHCP pool exhaustion), who is responsible for resolving the condition?"
+    options:
+      - {text: "Nile's hardware manufacturing team."}
+      - {text: "The customer's internal infrastructure or server team.", correct: true}
+      - {text: "The third-party Internet Service Provider."}
+      - {text: "The end user who first encountered the error."}
+  - key: nf-q-alert-management-4
+    text: "When integrating Nile alerts into an external IT Service Management (ITSM) tool like ServiceNow, how should Nile's severity rating be handled?"
+    options:
+      - {text: "Nile severity must override all internal corporate ticketing priority rules."}
+      - {text: "Every Nile alert must automatically generate a Priority 1 critical incident ticket."}
+      - {text: "Customers should map Nile severity to their own business impact, support hours, and escalation policies.", correct: true}
+      - {text: "Nile severity ratings should be discarded and replaced with random assignment."}
+  - key: nf-q-alert-management-5
+    text: "What primary diagnostic utility does the \"Client Devices\" alert category offer to a Level 1 Help Desk technician?"
+    options:
+      - {text: "It automatically locks down infected laptops and wipes their storage."}
+      - {text: "It highlights bulk client errors and links directly to a filtered list of impacted devices.", correct: true}
+      - {text: "It disables rogue access points without administrative authorization."}
+      - {text: "It displays real-time battery and hardware health for all employee smartphones."}

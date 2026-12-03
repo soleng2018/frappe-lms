@@ -1,0 +1,46 @@
+# The Nile Foundations course: seven videos, each with a quiz.
+# Every key is the record's identity in the LMS: change a title freely, never change a key.
+format: 1
+key: nile-foundations
+title: Nile Foundations
+short_introduction: Seven short videos and quizzes on how Nile works, how to troubleshoot it and how to run it day to day.
+description: Learn what Nile Network as a Service is and how the operating model splits the work, then use the Nile Portal to handle alerts, check the dashboard, verify SLAs, and troubleshoot devices and applications. Each lesson is a video followed by a quiz.
+chapters:
+  - key: nf-ch-foundations
+    title: Foundations
+    lessons:
+      - key: nf-l-what-is-nile
+        title: "What Is Nile? Network as a Service Explained"
+        blocks:
+          - video: tPOifgesdlI
+          - quiz: nf-q-what-is-nile
+      - key: nf-l-operating-model
+        title: "Nile Operating Model Explained: Launch, Operate, Adapt"
+        blocks:
+          - video: xl2ZvVzkBZA
+          - quiz: nf-q-operating-model
+      - key: nf-l-alert-management
+        title: "Nile Alert Management Guide: Streamlining Day 2 Ops and Integrations"
+        blocks:
+          - video: uhxO2AmuyQ0
+          - quiz: nf-q-alert-management
+      - key: nf-l-portal-dashboard
+        title: "Nile Portal Dashboard Overview: Fast-Track Root Cause Analysis"
+        blocks:
+          - video: vLJwtqDy-yI
+          - quiz: nf-q-portal-dashboard
+      - key: nf-l-sla-commitments
+        title: "Inside Nile SLA Commitments: Availability, Coverage & Capacity"
+        blocks:
+          - video: trAXA33qt9A
+          - quiz: nf-q-sla-commitments
+      - key: nf-l-device-troubleshooting
+        title: "Mastering End-User Device Troubleshooting in Nile Portal"
+        blocks:
+          - video: j_zgpVPL5HE
+          - quiz: nf-q-device-troubleshooting
+      - key: nf-l-application-outages
+        title: "Stop Blaming the Network! How Nile Pinpoints Application Outages in Seconds"
+        blocks:
+          - video: xVVCfGSuEDg
+          - quiz: nf-q-app-outages
