@@ -1,0 +1,40 @@
+key: nf-q-what-is-nile
+title: "What Is Nile? Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-what-is-nile-1
+    text: "Under Nile's Network as a Service operating model, what is the responsibility of the customer's Level 1 Help Desk and IT team when an end user reports a connectivity issue?"
+    options:
+      - {text: "Escalate every user ticket directly to Nile, as internal IT has no visibility into device onboarding."}
+      - {text: "Troubleshoot directly using the Nile Portal, with 24/7 Nile phone support available if needed.", correct: true}
+      - {text: "Connect directly via SSH to campus switches and run command-line interface diagnostics."}
+      - {text: "Dispatch an on-site field technician to manually replace the user's access point."}
+  - key: nf-q-what-is-nile-2
+    text: "How does Nile enforce Zero Trust security between devices connected within the same campus segment?"
+    options:
+      - {text: "By placing every client device into a separate, dedicated legacy VLAN."}
+      - {text: "By routing all internal employee traffic through an external third-party cloud firewall."}
+      - {text: "By isolating each device in its own \"segment of one\" behind a default-deny posture.", correct: true}
+      - {text: "By disabling all wireless connectivity across the entire local area network."}
+  - key: nf-q-what-is-nile-3
+    text: "How does Nile's campus network architecture replace traditional legacy VLANs?"
+    options:
+      - {text: "It implements a flat Layer 2 broadcast domain with unrestricted client communication."}
+      - {text: "It uses Layer 3 segments where each segment maps directly to its own Layer 3 subnet.", correct: true}
+      - {text: "It bundles 802.1Q trunk tags into virtual software-defined overlay tunnels."}
+      - {text: "It requires manual configuration of sub-interfaces on third-party access layer switches."}
+  - key: nf-q-what-is-nile-4
+    text: "What physical hardware does Nile deploy on-site to continuously measure and guarantee network performance SLAs?"
+    options:
+      - {text: "Third-party SNMP probes and software agents installed on every client laptop."}
+      - {text: "External ping servers hosted in public cloud data centers."}
+      - {text: "Physical sensors plugged into wall jacks and a dedicated sensor radio on every access point.", correct: true}
+      - {text: "Handheld spectrum analyzers operated manually by on-site technicians."}
+  - key: nf-q-what-is-nile-5
+    text: "When an enterprise deploys the turnkey Nile Guest add-on service, how is guest traffic handled?"
+    options:
+      - {text: "Guest traffic shares internal employee subnets and authenticates against internal Active Directory."}
+      - {text: "Guest traffic is assigned public IPs and tunneled to the nearest Nile Point of Presence (PoP).", correct: true}
+      - {text: "Guest traffic is looped through on-premises DMZ anchor controllers."}
+      - {text: "Guest devices are given unrestricted access to local server subnets."}

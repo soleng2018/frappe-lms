@@ -1,0 +1,40 @@
+key: nf-q-sla-commitments
+title: "Nile SLA Commitments Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-sla-commitments-1
+    text: "How often do Nile's dedicated physical sensors and AP radios collect performance data to verify SLA commitments?"
+    options:
+      - {text: "Once every 15 minutes during standard business hours."}
+      - {text: "Every single minute, 24 hours a day, 7 days a week.", correct: true}
+      - {text: "Once every hour when client traffic exceeds 50% capacity."}
+      - {text: "Only when an end user manually submits a trouble ticket."}
+  - key: nf-q-sla-commitments-2
+    text: "When an availability degradation occurs at a site, how is the incident surfaced for a help desk technician?"
+    options:
+      - {text: "The technician must run manual CLI scripts against the local gateway router."}
+      - {text: "An event record surfaces automatically in context, showing the exact duration and impacted zone.", correct: true}
+      - {text: "The technician must pull raw syslog files and parse them using an offline spreadsheet."}
+      - {text: "Nile sends a physical courier with replacement hardware before notifying IT."}
+  - key: nf-q-sla-commitments-3
+    text: "Why does the Nile availability timeline overlay Air Quality Index (AQI) environmental data alongside network metrics?"
+    options:
+      - {text: "To predict when outdoor weather will cause fiber optic cables to expand."}
+      - {text: "Because poor air quality (e.g., AQI of 35) can degrade sensor probe readings, preventing false positives.", correct: true}
+      - {text: "To automatically trigger the building's HVAC and air filtration systems."}
+      - {text: "Because Nile SLA guarantees require optimal office humidity for end-user laptops."}
+  - key: nf-q-sla-commitments-4
+    text: "Under Nile's coverage SLA, under what conditions is a specific minute flagged red as a violation?"
+    options:
+      - {text: "When more than five clients disconnect simultaneously."}
+      - {text: "When network utilization exceeds 80% on a 5 GHz channel."}
+      - {text: "When the measured signal falls below -67 dBm or registers at zero.", correct: true}
+      - {text: "When ping latency to the local default gateway exceeds 10 milliseconds."}
+  - key: nf-q-sla-commitments-5
+    text: "If an end user calls the help desk at 9:00 AM claiming they could not connect at 5:00 AM, how does the Nile portal help the Level 1 admin?"
+    options:
+      - {text: "It requires the admin to ask the user to recreate the problem before troubleshooting."}
+      - {text: "The admin can review historical minute-by-minute data to see the exact time, location, and cause.", correct: true}
+      - {text: "It automatically issues a service credit without verifying if the failure occurred."}
+      - {text: "It searches client event logs stored locally on the user's hard drive."}

@@ -1,0 +1,40 @@
+key: nf-q-app-outages
+title: "Application Outages Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nf-q-app-outages-1
+    text: "How does Nile proactively monitor the availability and latency of critical business applications?"
+    options:
+      - {text: "By tracking web browser cookies on end-user laptops."}
+      - {text: "By collecting user survey feedback at the end of every video call."}
+      - {text: "By running synthetic HTTPS transactions every single minute via virtual sensors in the headend.", correct: true}
+      - {text: "By waiting for ping timeouts on internal DNS root servers."}
+  - key: nf-q-app-outages-2
+    text: "What threshold must an application outage or degradation meet before it is escalated to an active incident on the portal landing page?"
+    options:
+      - {text: "It must affect at least 50% of the employees in the building."}
+      - {text: "Errors must persist for five consecutive minutes or longer.", correct: true}
+      - {text: "Latency must exceed 1,000 milliseconds for two consecutive minutes."}
+      - {text: "It must be verified manually by an external network engineer."}
+  - key: nf-q-app-outages-3
+    text: "Where should a Level 1 admin look to investigate brief application hiccups or transient performance anomalies that lasted less than 5 minutes?"
+    options:
+      - {text: "In the building-level events panel/log.", correct: true}
+      - {text: "In the customer billing statement."}
+      - {text: "Under the enterprise DHCP pool configuration tab."}
+      - {text: "In the physical switch fan speed monitor."}
+  - key: nf-q-app-outages-4
+    text: "If the Applications tile displays severe latency spikes for Salesforce, but the Internet tile for that same site remains clean and healthy, what does this indicate?"
+    options:
+      - {text: "The local Nile switch ports are dropping packets due to bad patch cables."}
+      - {text: "The campus Wi-Fi access points are experiencing severe RF interference."}
+      - {text: "The slowdown is originating externally with Salesforce, proving the internal network is not at fault.", correct: true}
+      - {text: "The local gateway router requires an immediate firmware update."}
+  - key: nf-q-app-outages-5
+    text: "In addition to standard SaaS applications like Google, Zoom, and Microsoft 365, what other types of applications can Nile monitor?"
+    options:
+      - {text: "Only applications approved by public cloud DNS registrars."}
+      - {text: "Custom HTTPS enterprise applications running in private corporate data centers.", correct: true}
+      - {text: "Unencrypted peer-to-peer file sharing applications."}
+      - {text: "Personal streaming media services connected to guest Wi-Fi."}
