@@ -30,6 +30,8 @@ The LMS already has records for courses, chapters, lessons, quizzes, attempts, p
 - **AC-9**: Git is the only place content is authored. A check run (`sync --check`) changes nothing and lists every synced record whose fields differ from what git would write, and every LMS record in the course with no `nile_key`. A normal sync names each LMS edit it is about to overwrite before it does so.
 - **AC-10**: The sync writes the body of every video and quiz lesson. A video lesson body is exactly `{{ YouTubeVideo("<id>") }}`, and `youtube` holds the same id. A quiz lesson body is exactly `{{ Quiz("<quiz name>") }}`, where the name is the name LMS gave the quiz, and `quiz_id` holds the same name. A lab lesson body is the markdown from git and has no macro. A student cannot complete a quiz lesson without passing its quiz, and the video plays. The check run (AC-9) reports a lesson whose body differs from the macro git implies, so a quiz lesson with an empty body or a stale quiz name is found and fixed.
 
+> **Amendment (2026-12-03):** AC-10 holds for a lesson with only a video and a quiz. For a lesson with at least one text block the sync leaves `youtube` and `quiz_id` empty, because the LMS page draws those fields in addition to the macros in the body and each would show twice. The body macros still place the video and the quiz, and the quiz placement the LMS builds from the macro keeps access and the pass rule. See [authoring.md](../../authoring.md#lesson-layout-rules-what-the-learner-sees). Code: `_lesson_fields` in `tools/src/nile_tools/plan.py`.
+
 ## Decision
 
 **Chosen option**: Option 1: native LMS records, one course, one chapter per feature.

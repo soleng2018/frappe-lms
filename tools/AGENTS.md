@@ -33,6 +33,7 @@ make verify-branding             # check the live branding (also runs the Inter 
 
 - The container runs under your own uid, so a test that passes on the host can still fail there. HOME and caches point at `/tmp`.
 - The runtime image installs with `--no-dev`, so it has no linters or pytest.
+- A lesson with a text block gets empty `youtube` and `quiz_id`, because the LMS page draws those fields on top of the body macros (a double video and quiz otherwise). Do not set them for such lessons. The page also prefers the `content` field over `body`, so a lesson saved in the LMS editor hides the synced text until `content` is emptied. Rules in [docs/authoring.md](../docs/authoring.md#lesson-layout-rules-what-the-learner-sees).
 - `config check` runs `git` inside the container for the secret scan, which is why the image installs git and sets `safe.directory`.
 
 ## Related specs

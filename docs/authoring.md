@@ -99,6 +99,19 @@ A block is a mapping with exactly one of these keys.
 
 A lesson may hold any number of `text` blocks, at most one `video` and at most one `quiz`. The lesson body in the LMS is each block, stripped, joined by one blank line, in the order you wrote them.
 
+### Lesson layout rules (what the learner sees)
+
+The LMS lesson page draws a lesson's `youtube` field above the body and its `quiz_id` field below the body. The `{{ YouTubeVideo }}` and `{{ Quiz }}` macros in the body draw them again in place. So the fields and the macros must never both be set for a lesson that has text, or the learner sees the video and the quiz twice.
+
+| Lesson | `youtube` and `quiz_id` | Where video and quiz appear |
+|---|---|---|
+| Only `video` and `quiz` blocks | Set by the sync (spec 0004 AC-10) | As before |
+| Has at least one `text` block | Left empty by the sync | Exactly where you put the blocks in `blocks:`, once each |
+
+To put a description before the video, list the blocks as `text`, then `video`, then `quiz`. Write the description as a guide in `guides/`, for example `### About this video` followed by the text. Quiz access and grading come from the macro in the body, which the LMS turns into the lesson's quiz placement, so empty `quiz_id` does not lock a learner out.
+
+Never open a synced lesson in the LMS editor. Saving there writes the `content` field, and the page shows `content` instead of `body`, so your git text disappears and the sync does not clear it. If it happened, empty `content` on that lesson (a `PUT` of `{"content": ""}` on the Course Lesson), then run `sync`.
+
 ## Quiz files
 
 Each file in `quizzes/` (any name ending in `.yaml`) is one quiz.
