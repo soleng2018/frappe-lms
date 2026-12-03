@@ -10,9 +10,12 @@ from nile_tools import plan
 from nile_tools.content import (
     Chapter,
     Course,
+    Lesson,
     Option,
     Question,
     Quiz,
+    TextBlock,
+    VideoBlock,
     lesson_quiz_key,
 )
 from nile_tools.plan import (
@@ -451,3 +454,12 @@ def test_no_cover_in_git_clears_the_cover_in_the_lms() -> None:
     assert [(x.field, x.found, x.wanted) for x in update.changes] == [
         ("image", "/files/old.png", "")
     ]
+
+
+def test_the_youtube_field_is_set_only_when_the_video_comes_first() -> None:
+    first = Lesson("l", "L", (VideoBlock("abc"), TextBlock("t.md", "hi")))
+    after_text = Lesson("l", "L", (TextBlock("t.md", "hi"), VideoBlock("abc")))
+    assert plan._lesson_fields(first, None)["youtube"] == "abc"
+    fields = plan._lesson_fields(after_text, None)
+    assert fields["youtube"] == ""  # the body macro places the video, so it shows once
+    assert fields["body"].index("hi") < fields["body"].index("YouTubeVideo")
