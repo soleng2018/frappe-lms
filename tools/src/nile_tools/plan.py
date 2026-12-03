@@ -12,7 +12,7 @@ from nile_tools.content import (
     Lesson,
     Question,
     Quiz,
-    VideoBlock,
+    TextBlock,
     lesson_body,
     lesson_image_paths,
     lesson_quiz_key,
@@ -179,12 +179,13 @@ def _lesson_fields(
     The body waits for the quiz name (a quiz block) and for the URL of every local image.
     """
     urls = urls or {}
-    # The LMS draws the `youtube` video above the body. When text comes first the macro in the
-    # body places the video, so the field stays empty or the learner would see it twice.
-    video_first = bool(lesson.blocks) and isinstance(lesson.blocks[0], VideoBlock)
-    fields: dict[str, Any] = {"youtube": lesson_video(lesson) if video_first else ""}
+    # The LMS draws the `youtube` video above the body and the `quiz_id` quiz below it. A lesson
+    # with text lets the macros in the body place both, so the fields stay empty or the learner
+    # would see each one twice.
+    body_places = any(isinstance(b, TextBlock) for b in lesson.blocks)
+    fields: dict[str, Any] = {"youtube": "" if body_places else lesson_video(lesson)}
     has_quiz = lesson_quiz_key(lesson) is not None
-    fields["quiz_id"] = (quiz_name or "") if has_quiz else ""
+    fields["quiz_id"] = "" if body_places or not has_quiz else (quiz_name or "")
     if has_quiz and not quiz_name:
         del fields["quiz_id"]
     elif all(p in urls for p in lesson_image_paths(lesson)):

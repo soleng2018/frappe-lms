@@ -68,8 +68,9 @@ def test_every_course_syncs_with_its_prefix_and_the_body_has_every_block(tmp_pat
     body = fake.by_key("Course Lesson", "a-l")["body"]
     quiz = fake.by_key("LMS Quiz", "a-q")["name"]
     assert body == f'{{{{ YouTubeVideo("dQw4w9WgXcQ") }}}}\n\n# Hi\n\n{{{{ Quiz("{quiz}") }}}}'
-    assert fake.by_key("Course Lesson", "a-l")["youtube"] == "dQw4w9WgXcQ"
-    assert fake.by_key("Course Lesson", "a-l")["quiz_id"] == quiz
+    # the lesson has text, so the body macros place the video and the quiz and the fields stay empty
+    assert not fake.by_key("Course Lesson", "a-l").get("youtube")
+    assert not fake.by_key("Course Lesson", "a-l").get("quiz_id")
 
 
 def test_a_second_run_writes_nothing_and_says_so_per_course(tmp_path: Path) -> None:
