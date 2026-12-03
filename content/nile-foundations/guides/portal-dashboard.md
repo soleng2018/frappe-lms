@@ -1,0 +1,3 @@
+### About this video
+
+The Nile portal dashboard provides a comprehensive and centralized overview of enterprise network health by continuously evaluating system performance every single minute through proactive testing. To swiftly pinpoint the origin of any disruption, the platform follows a logical troubleshooting workflow that isolates issues between the core networking service, surrounding infrastructure dependencies, end-user hardware, and crucial software applications. By filtering geographical building maps instantly upon interacting with specific alert cards, IT teams can rapidly clear the network of suspicion and accurately identify external outages or localized failures before users even have a chance to complain.

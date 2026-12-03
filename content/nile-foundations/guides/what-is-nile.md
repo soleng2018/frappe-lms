@@ -1,0 +1,3 @@
+### About this video
+
+Nile provides an innovative Network as a Service model that fundamentally simplifies campus networking by combining custom-built hardware, cloud management, and artificial intelligence into a single subscription. The service rests on three core pillars: an on-premise zero trust fabric that isolates every device for enhanced security, a centralized cloud services platform for full operational visibility and tool integration, and autonomous operations that automate daily maintenance, upgrades, and troubleshooting. By utilizing this comprehensive architecture, organizations achieve exceptional simplicity, security, speed, and savings while significantly reducing traditional networking complexities and IT workloads.
