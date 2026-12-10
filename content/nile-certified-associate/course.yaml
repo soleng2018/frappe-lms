@@ -19,6 +19,12 @@ chapters:
         blocks:
           - video: xl2ZvVzkBZA
           - quiz: nca-q-operating-model
+      - key: nca-l-architecture-part-1
+        title: "Nile Architecture Deep Dive, Part 1: Layer 3 Fabric and Segments (No VLANs, No Flat Network)"
+        blocks:
+          - text: guides/architecture-part-1.md
+          - video: gS2UndDkS9A
+          - quiz: nca-q-architecture-part-1
       - key: nca-l-general-guidelines
         title: General Guidelines
         blocks:
