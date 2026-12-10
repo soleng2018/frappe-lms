@@ -1,0 +1,89 @@
+key: nca-q-architecture-part-1
+title: Nile Architecture Deep Dive, Part 1 Quiz
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nca-q-architecture-part-1-1
+    text: "Why were VLANs originally created?"
+    options:
+      - {text: "To isolate individual hosts from each other as a security boundary."}
+      - {text: "To split one large broadcast domain into smaller ones to reduce broadcast noise.", correct: true}
+      - {text: "To encrypt traffic between access switches and distribution switches."}
+      - {text: "To let wireless controllers apply user identity to wired ports."}
+  - key: nca-q-architecture-part-1-2
+    text: "On a traditional network, what happens when one laptop inside a VLAN picks up malware?"
+    options:
+      - {text: "The VLAN border automatically quarantines the infected laptop."}
+      - {text: "The malware can only reach devices in other VLANs."}
+      - {text: "The malware can reach every other device in that VLAN, because neighbors talk directly with nothing in between.", correct: true}
+      - {text: "The spanning tree protocol blocks the laptop's switch port."}
+  - key: nca-q-architecture-part-1-3
+    text: "In the casino breach described by Darktrace, what does the internet-connected fish tank thermometer illustrate?"
+    options:
+      - {text: "Attackers usually break in directly where the valuable data is stored."}
+      - {text: "Attackers get in wherever it is easiest, then move laterally until they reach sensitive data.", correct: true}
+      - {text: "IoT devices cannot be compromised if they sit on their own VLAN."}
+      - {text: "Data cannot leave a network through an IoT device."}
+  - key: nca-q-architecture-part-1-4
+    text: "On Nile, what happens by default when one device tries to reach another device in the same segment and subnet?"
+    options:
+      - {text: "The traffic is switched directly, as on a traditional VLAN."}
+      - {text: "The traffic is allowed because both devices share a subnet."}
+      - {text: "The traffic is dropped permanently and can never be allowed."}
+      - {text: "The traffic is blocked unless it passes a checkpoint: your firewall, or a policy in Nile that allows it.", correct: true}
+  - key: nca-q-architecture-part-1-5
+    text: "When the casino attack is replayed on Nile, what is the blast radius?"
+    options:
+      - {text: "One device: the compromised camera finds no neighbors, and policy blocks every attempt to reach another device.", correct: true}
+      - {text: "One VLAN: the camera can reach other cameras but not servers."}
+      - {text: "One switch: devices on the same switch are still exposed."}
+      - {text: "The whole campus, but the breach is detected faster."}
+  - key: nca-q-architecture-part-1-6
+    text: "Which statement describes the Nile Zero Trust Fabric compared with a traditional campus?"
+    options:
+      - {text: "Access switches are stacked and tied together with link aggregation."}
+      - {text: "VLAN trunks connect the layers, and spanning tree blocks backup links."}
+      - {text: "Access switches form a ring, everything is routed at Layer 3, and OSPF picks the best path, with no link aggregation or spanning tree.", correct: true}
+      - {text: "Access points send wireless traffic to a separate Wi-Fi controller appliance."}
+  - key: nca-q-architecture-part-1-7
+    text: "What is different about a Nile branch site compared with a Nile campus?"
+    options:
+      - {text: "A branch uses VLANs, while a campus uses segments."}
+      - {text: "At a branch, the access switches run the virtual head end and a virtual gateway, the site breaks out directly to the internet, and DHCP and RADIUS come from the Nile cloud as a service.", correct: true}
+      - {text: "A branch requires a separate router, firewall and RADIUS server on site."}
+      - {text: "A branch runs a different architecture that is managed outside the Nile cloud."}
+  - key: nca-q-architecture-part-1-8
+    text: "What happens to a Nile site if it loses the internet or cannot reach the Nile cloud?"
+    options:
+      - {text: "All traffic stops until the cloud connection is restored."}
+      - {text: "Wired traffic keeps working, but wireless clients disconnect."}
+      - {text: "The site falls back to a flat Layer 2 network with no policy."}
+      - {text: "The site keeps working, because both the control path and the data path keep running locally.", correct: true}
+  - key: nca-q-architecture-part-1-9
+    text: "Which design choice ensures that one access switch failing never leaves an area without Wi-Fi coverage?"
+    options:
+      - {text: "Every access point connects to the distribution switches directly."}
+      - {text: "Neighboring access points connect to different access switches, based on a layout automated from your Wi-Fi survey.", correct: true}
+      - {text: "Each access point has a backup battery that keeps it powered during a switch outage."}
+      - {text: "Spanning tree reroutes the access points to a standby switch."}
+  - key: nca-q-architecture-part-1-10
+    text: "Why do Nile access switches need no VLANs, no trunks and no per-port configuration?"
+    options:
+      - {text: "Because every device uses a static IP address."}
+      - {text: "Because the access switches forward all traffic to the Nile cloud."}
+      - {text: "Because every access point and every wired switch port tunnels its traffic to the gateway, the virtual head end.", correct: true}
+      - {text: "Because wired ports are disabled and every device connects wirelessly."}
+  - key: nca-q-architecture-part-1-11
+    text: "What is a Nile segment?"
+    options:
+      - {text: "A VLAN that has been renamed in the Nile Portal."}
+      - {text: "A logical network for one group, such as employees, that maps to a Layer 3 subnet and can span sites.", correct: true}
+      - {text: "A single switch port assigned to one device."}
+      - {text: "A firewall zone hosted in the Nile cloud."}
+  - key: nca-q-architecture-part-1-12
+    text: "What decides which segment a device lands in on Nile?"
+    options:
+      - {text: "The switch port it plugs into."}
+      - {text: "The VLAN tag configured on its access port."}
+      - {text: "The device's identity, whichever port it plugs into.", correct: true}
+      - {text: "The order in which devices join the network."}
