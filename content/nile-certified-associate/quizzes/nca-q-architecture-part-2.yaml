@@ -1,0 +1,110 @@
+key: nca-q-architecture-part-2
+title: Nile Architecture Deep Dive, Part 2 Quiz
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nca-q-architecture-part-2-1
+    text: "What are Nile's three layers of Zero Trust, from the bottom up?"
+    options:
+      - {text: "Zero Trust Access, Zero Trust Network, Zero Trust Policy."}
+      - {text: "Zero Trust Network, Zero Trust Access, Zero Trust Policy.", correct: true}
+      - {text: "Zero Trust Policy, Zero Trust Access, Zero Trust Network."}
+      - {text: "Zero Trust Identity, Zero Trust Segments, Zero Trust Firewall."}
+  - key: nca-q-architecture-part-2-2
+    text: "How does Nile protect traffic that travels between its switches inside the fabric?"
+    options:
+      - {text: "It sends that traffic to a separate encryption appliance."}
+      - {text: "It relies on VLAN tags to keep the traffic apart."}
+      - {text: "Traffic inside the fabric is encrypted with MACsec.", correct: true}
+      - {text: "It doesn't need to, because the fabric uses no cables between switches."}
+  - key: nca-q-architecture-part-2-3
+    text: "With no SSH and no console port, when does the built-in Bluetooth on a Nile switch or access point turn on?"
+    options:
+      - {text: "Whenever an administrator logs in to the Nile Portal."}
+      - {text: "It is always on, so devices can be managed from a phone."}
+      - {text: "Only during scheduled maintenance windows."}
+      - {text: "Only when the device is in its factory default state, or after it has crashed.", correct: true}
+  - key: nca-q-architecture-part-2-4
+    text: "A Nile switch has crashed. Which two ways can its logs be retrieved?"
+    options:
+      - {text: "By connecting a laptop to its console port, or by SSH from the data center."}
+      - {text: "Nile turns on Bluetooth on a neighboring access point or switch and pulls the logs remotely, or someone on site pulls them with the Nile Nav app over Bluetooth.", correct: true}
+      - {text: "By removing its storage card, or by mailing the switch back to Nile."}
+      - {text: "Logs can't be retrieved from a crashed device."}
+  - key: nca-q-architecture-part-2-5
+    text: "On Nile, what happens when an unknown device plugs into a wired port?"
+    options:
+      - {text: "It gets an IP address in a default VLAN until an administrator reviews it."}
+      - {text: "It gets an IP address but can't reach the internet."}
+      - {text: "It gets no IP address until it proves its identity.", correct: true}
+      - {text: "The port shuts down until it is reconfigured."}
+  - key: nca-q-architecture-part-2-6
+    text: "How does SCIM with your identity provider strengthen Zero Trust Access on Nile?"
+    options:
+      - {text: "It assigns VLANs to users based on their department."}
+      - {text: "A user you disable in your identity provider loses network access without delay.", correct: true}
+      - {text: "It replaces the need for users to sign in."}
+      - {text: "It fingerprints IoT devices from their DHCP traffic."}
+  - key: nca-q-architecture-part-2-7
+    text: "What happens to traffic when the Nile Trust Service is turned on, and when it is turned off?"
+    options:
+      - {text: "On: all traffic is allowed and logged. Off: all traffic is blocked."}
+      - {text: "On: only traffic between neighbors is checked. Off: traffic is switched directly."}
+      - {text: "On: all traffic is blocked unless a Nile policy allows it. Off: traffic is sent to your firewall.", correct: true}
+      - {text: "On: traffic is sent to the cloud for inspection. Off: traffic stays on the local switch."}
+  - key: nca-q-architecture-part-2-8
+    text: "Which kinds of policy does the Nile Trust Service support?"
+    options:
+      - {text: "Identity-based policies only."}
+      - {text: "IP-based policies only."}
+      - {text: "Identity-based policies, which are recommended, and legacy IP-based policies.", correct: true}
+      - {text: "VLAN-based policies only."}
+  - key: nca-q-architecture-part-2-9
+    text: "An HP printer bought at a store is plugged in where IT-deployed HP printers normally sit. What does Nile do?"
+    options:
+      - {text: "It places the printer in the Printers group, because the fingerprint matches."}
+      - {text: "It removes the printer from the network and blocks its port."}
+      - {text: "Device validation fails, and the printer moves to the Quarantine group: it keeps its IP address and segment, gets a default-deny policy, and admins can reach it to inspect it if the Quarantine group's policy allows it.", correct: true}
+      - {text: "It sends an alert but takes no action until an admin responds."}
+  - key: nca-q-architecture-part-2-10
+    text: "Which events make Nile re-evaluate a user's or device's access automatically?"
+    options:
+      - {text: "Only a new login."}
+      - {text: "Only a scheduled re-authentication every 24 hours."}
+      - {text: "Only an administrator's manual change in the Nile Portal."}
+      - {text: "A user deactivated in the identity provider, a SCIM group change, a failed validation check, or a CrowdStrike threat detection or posture change.", correct: true}
+  - key: nca-q-architecture-part-2-11
+    text: "How does Nile deliver identity-based microsegmentation?"
+    options:
+      - {text: "By creating a separate VLAN for every device."}
+      - {text: "Every device starts in a segment of one, is classified into a group by identity and context, and a least-privilege policy allows only what it needs, with everything else denied.", correct: true}
+      - {text: "By placing an internal firewall in front of each group of devices."}
+      - {text: "By assigning each user a fixed IP address range."}
+  - key: nca-q-architecture-part-2-12
+    text: "How does Nile extend policy to a security service edge (SSE)?"
+    options:
+      - {text: "Each access point opens its own tunnel to the SSE provider."}
+      - {text: "Administrators build a VPN tunnel by hand at every site."}
+      - {text: "Tunnels are set up automatically for every site, to Zscaler, Prisma Access, or over standard IPsec to a concentrator in your data center, and you choose which traffic goes.", correct: true}
+      - {text: "All traffic must go to the SSE provider, with no exceptions."}
+  - key: nca-q-architecture-part-2-13
+    text: "When you choose Option 2 and forward traffic to your firewall, what changes?"
+    options:
+      - {text: "Your firewall rules must be rewritten as identity-based policies first."}
+      - {text: "Only traffic leaving the campus reaches the firewall."}
+      - {text: "The firewall can't be combined with the Trust Service."}
+      - {text: "You keep your subnet-based rules, every flow goes to the firewall, even within a subnet, and Nile can share identity with Palo Alto Networks firewalls through the XML API.", correct: true}
+  - key: nca-q-architecture-part-2-14
+    text: "How does Nile's device fingerprinting differ from a typical NAC's?"
+    options:
+      - {text: "A NAC sits out of band and fingerprints from DHCP and RADIUS only when the device authenticates. Nile fingerprints continuously, using 11 data points such as DHCP, DNS, broadcast, multicast and user agent.", correct: true}
+      - {text: "A NAC fingerprints continuously, while Nile checks only at login."}
+      - {text: "Both use the same data, but Nile needs a separate appliance to collect it."}
+      - {text: "Nile doesn't fingerprint devices; it relies on the NAC."}
+  - key: nca-q-architecture-part-2-15
+    text: "A campus has seven VLANs: employees, contractors, guest, security, voice, Zoom Rooms and printers. Which migration paths to Nile segments does the video describe?"
+    options:
+      - {text: "Only one: every VLAN must become its own segment."}
+      - {text: "Merge everything into one segment, because Nile has no VLANs."}
+      - {text: "Like for like, with seven segments that keep your addressing and rules, or consolidate to five by putting voice, Zoom Rooms and printers into one IoT segment.", correct: true}
+      - {text: "Keep the VLANs and add segments on top of them."}
