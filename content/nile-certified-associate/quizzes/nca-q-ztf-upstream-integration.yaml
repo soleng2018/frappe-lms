@@ -1,0 +1,75 @@
+key: nca-q-ztf-upstream-integration
+title: "Integrating Nile Zero Trust Fabric with Upstream Routers & Firewalls Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nca-q-ztf-upstream-integration-1
+    text: "Which Nile device can act as a ZTF Gateway?"
+    options:
+      - {text: "Nile Sensor"}
+      - {text: "Nile Access Point"}
+      - {text: "Nile Access or Distribution Switch", correct: true}
+      - {text: "Nile Headend"}
+  - key: nca-q-ztf-upstream-integration-2
+    text: "How are ZTF Gateways deployed for redundancy?"
+    options:
+      - {text: "Active-Passive"}
+      - {text: "Active-Active", correct: true}
+      - {text: "Active-Standby"}
+      - {text: "A single gateway with cold spare"}
+  - key: nca-q-ztf-upstream-integration-3
+    text: "How does the ZTF Gateway get its OSPF configuration?"
+    options:
+      - {text: "An admin configures it in the Nile Portal"}
+      - {text: "An installer configures it through the serial console"}
+      - {text: "It configures itself from the router’s OSPF Hello messages", correct: true}
+      - {text: "The Nile mobile app pushes it over Bluetooth"}
+  - key: nca-q-ztf-upstream-integration-4
+    text: "How does wired and wireless device traffic reach the ZTF Gateway?"
+    options:
+      - {text: "It’s routed hop by hop through each access switch"}
+      - {text: "It’s bridged at Layer 2 straight to the upstream router"}
+      - {text: "It’s tunneled to the head-end within the Zero Trust Fabric", correct: true}
+      - {text: "It goes through Nile Cloud and back to the ZTF Gateway"}
+  - key: nca-q-ztf-upstream-integration-5
+    text: "How is an Access Switch activated as a ZTF Gateway?"
+    options:
+      - {text: "Through the serial console"}
+      - {text: "Through the management port"}
+      - {text: "With the Nile mobile app, by scanning the QR code on the device", correct: true}
+      - {text: "It needs no activation and comes online automatically"}
+  - key: nca-q-ztf-upstream-integration-6
+    text: "What gives Nile Elements (AS/AP/Sensor) their IP addresses in the ZTF and Sensor subnets?"
+    options:
+      - {text: "The customer’s DHCP server, through a relay"}
+      - {text: "A DHCP server running on the ZTF Gateway", correct: true}
+      - {text: "Nile Cloud, through a static assignment"}
+      - {text: "The upstream firewall"}
+  - key: nca-q-ztf-upstream-integration-7
+    text: "In the example, the ZTF GW uplink is set to 172.16.0.6/30 with a default gateway of 172.16.0.5. What type of link is this?"
+    options:
+      - {text: "A Layer 2 802.1Q trunk carrying every segment VLAN"}
+      - {text: "A point-to-point Layer 3 link (untagged)", correct: true}
+      - {text: "An LACP port-channel to both routers"}
+      - {text: "An access port in the ZTF subnet"}
+  - key: nca-q-ztf-upstream-integration-8
+    text: "Where does an admin map Nile segments (Employee, Guest, Printer, Camera) to VLAN IDs and set the ZTF as their default gateway?"
+    options:
+      - {text: "The router/firewall CLI"}
+      - {text: "The Nile mobile app"}
+      - {text: "The Nile Portal", correct: true}
+      - {text: "The ZTF Gateway serial console"}
+  - key: nca-q-ztf-upstream-integration-9
+    text: "Which firewall rules does ZTF activation require?"
+    options:
+      - {text: "Inbound HTTPS/443 from Nile Cloud"}
+      - {text: "Outbound only: HTTPS/443, DNS UDP/53 and NTP UDP/123", correct: true}
+      - {text: "Inbound SSH/22 for remote management"}
+      - {text: "Both inbound and outbound on 443"}
+  - key: nca-q-ztf-upstream-integration-10
+    text: "Where is policy enforced for segment traffic?"
+    options:
+      - {text: "Only by the Nile Trust Engine"}
+      - {text: "Only by the customer’s firewall"}
+      - {text: "Only by the ZTF Gateway’s ACLs"}
+      - {text: "By the Nile Trust Engine, the customer’s firewall, or both", correct: true}

@@ -31,6 +31,12 @@ chapters:
           - text: guides/architecture-part-2.md
           - video: 9N9m5WU2bvk
           - quiz: nca-q-architecture-part-2
+      - key: nca-l-ztf-upstream-integration
+        title: "Integrating Nile Zero Trust Fabric with Upstream Routers & Firewalls"
+        blocks:
+          - text: guides/ztf-upstream-integration.md
+          - video: dTNGjRzC6Js
+          - quiz: nca-q-ztf-upstream-integration
       - key: nca-l-migration-part-1
         title: "Nile Migration, Part 1: Plan the Move and Prepare Your Network"
         blocks:
