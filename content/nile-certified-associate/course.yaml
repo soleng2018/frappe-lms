@@ -37,6 +37,12 @@ chapters:
           - text: guides/migration-part-1.md
           - video: fbtFSQleOHs
           - quiz: nca-q-migration-part-1
+      - key: nca-l-ztf-upstream-integration
+        title: "Integrating Nile Zero Trust Fabric with Upstream Routers & Firewalls"
+        blocks:
+          - text: guides/ztf-upstream-integration.md
+          - video: dTNGjRzC6Js
+          - quiz: nca-q-ztf-upstream-integration
       - key: nca-l-general-guidelines
         title: General Guidelines
         blocks:
