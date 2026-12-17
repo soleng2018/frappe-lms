@@ -1,0 +1,75 @@
+key: nca-q-migration-part-1
+title: "Nile Migration, Part 1 Quiz"
+passing_percentage: 80
+max_attempts: 3
+questions:
+  - key: nca-q-migration-part-1-1
+    text: "With Nile, there is no port-by-port migration of your wired switch configuration. What do you do instead to onboard wired devices?"
+    options:
+      - {text: "Export the legacy switch port configurations and import them into the Nile Portal"}
+      - {text: "Upload the devices’ MAC addresses in a CSV file, or write fingerprinting rules, so each device lands in its segment on any port", correct: true}
+      - {text: "Assign a VLAN to each Nile switch port in the Portal, matching the old port map"}
+      - {text: "Re-cable every device to the same port number it used on the legacy switch"}
+  - key: nca-q-migration-part-1-2
+    text: "You want to migrate building by building with no downtime. Which subnet strategy supports this?"
+    options:
+      - {text: "Move your existing subnets to Nile"}
+      - {text: "Use new subnets on Nile, side by side with the legacy network", correct: true}
+      - {text: "Stretch each subnet across both networks with two active gateways"}
+      - {text: "Readdress every device before activation day"}
+  - key: nca-q-migration-part-1-3
+    text: "When you move an existing subnet to Nile, what must happen before Nile advertises the route?"
+    options:
+      - {text: "The subnet is split into two halves, one per network"}
+      - {text: "The old gateway for that subnet is removed, because a subnet has one gateway and is never active on both networks", correct: true}
+      - {text: "The DHCP scope is deleted from Nile"}
+      - {text: "The firewall rules are rewritten for new addresses"}
+  - key: nca-q-migration-part-1-4
+    text: "What is the recommended first step before lighting up a production building?"
+    options:
+      - {text: "Migrate the largest building first to prove scale"}
+      - {text: "Start in a lab with one switch and one AP to test SSIDs, authentication types and firewall rules", correct: true}
+      - {text: "Run the old and new SSIDs with different names in every building"}
+      - {text: "Move all wireless and wired users in a single cutover"}
+  - key: nca-q-migration-part-1-5
+    text: "While old and new networks run side by side, which statement is correct?"
+    options:
+      - {text: "Using the same SSID name on both vendors gives seamless roaming between them"}
+      - {text: "Keeping the same SSID name on both vendors does not mean users roam seamlessly between them", correct: true}
+      - {text: "Each building must use a new RADIUS server"}
+      - {text: "Buildings on Nile cannot reach applications used by legacy buildings"}
+  - key: nca-q-migration-part-1-6
+    text: "Which routing option is recommended between the Zero Trust Fabric and your core or firewall?"
+    options:
+      - {text: "Static routes on the Nile side only"}
+      - {text: "RIP"}
+      - {text: "OSPF, where Nile learns its settings from your hellos", correct: true}
+      - {text: "Policy-based routing on every access switch"}
+  - key: nca-q-migration-part-1-7
+    text: "In every routing option, what must you advertise to Nile?"
+    options:
+      - {text: "A default route", correct: true}
+      - {text: "A route to each client subnet behind Nile"}
+      - {text: "The sensor subnet"}
+      - {text: "Nothing; Nile discovers routes itself"}
+  - key: nca-q-migration-part-1-8
+    text: "How should the uplinks between Nile and your network be addressed?"
+    options:
+      - {text: "One subnet shared by all uplinks"}
+      - {text: "A different subnet for each uplink; a /30 is recommended, but larger subnets such as a /24 also work", correct: true}
+      - {text: "The same IP address on every uplink, for redundancy"}
+      - {text: "DHCP-assigned addresses on each uplink"}
+  - key: nca-q-migration-part-1-9
+    text: "You use Nile DHCP and Nile RADIUS. Which extra firewall ports must you open for them?"
+    options:
+      - {text: "UDP 67–68 and UDP 1812–1813 outbound"}
+      - {text: "UDP 67–68 inbound only"}
+      - {text: "TCP 22 to the Nile cloud"}
+      - {text: "None; that traffic is routed securely over HTTPS on TCP 443", correct: true}
+  - key: nca-q-migration-part-1-10
+    text: "What is UDP 6081 used for?"
+    options:
+      - {text: "NTP for Nile switches"}
+      - {text: "Software image downloads for upgrades"}
+      - {text: "Only the Nile Secure Guest Service, which tunnels guest traffic to a Nile PoP", correct: true}
+      - {text: "OSPF hellos between Nile gateways"}
